@@ -5,18 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>بكيل فون - لخدمات الهواتف الذكية</title>
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#0d6efd" />
+  <meta name="theme-color" content="#0f172a" />
   <style>
     :root {
-      --primary: #0d6efd;
-      --primary-dark: #0a58ca;
-      --success: #198754;
-      --danger: #dc3545;
-      --bg: #f5f7fb;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
     }
 
     * {
@@ -25,55 +27,57 @@
 
     body {
       margin: 0;
+      padding-bottom: 76px;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
     }
 
-    header.store-header {
+    /* الهيدر الداكن الأصلي مع دعم الشعار والأزرار */
+    .top-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
+      gap: 10px;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 90;
     }
 
-    .brand-box {
+    .brand-area {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
     .brand-logo {
-      width: 48px;
-      height: 48px;
-      object-fit: cover;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
+      object-fit: cover;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    .brand-title {
-      font-weight: 700;
-      font-size: 17px;
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
     }
 
-    .brand-subtitle {
+    .brand-sub {
       font-size: 12px;
-      color: var(--muted);
+      color: #cbd5e1;
     }
 
-    .header-actions {
+    .header-btns {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
 
@@ -81,83 +85,128 @@
       font-family: inherit;
       cursor: pointer;
       border-radius: 8px;
-      padding: 8px 13px;
-      font-size: 14px;
-      transition: 0.15s ease;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: 1px solid var(--primary);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-outline-primary {
-      background: #fff;
-      color: var(--primary);
-      border: 1px solid var(--primary);
-    }
-
-    .btn-outline-success {
-      background: #fff;
-      color: var(--success);
-      border: 1px solid var(--success);
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-      border: 1px solid var(--success);
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-      border: 1px solid var(--danger);
-    }
-
-    .btn-secondary {
-      background: #f3f4f6;
-      color: var(--text);
-      border: 1px solid #d1d5db;
-    }
-
-    .categories-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 14px 16px 6px;
-      align-items: center;
-    }
-
-    .cat-pill {
-      border-radius: 20px;
-      padding: 6px 14px;
+      padding: 7px 12px;
       font-size: 13px;
-      border: 1px solid var(--primary);
-      background: #fff;
-      color: var(--primary);
+      border: 1px solid transparent;
     }
 
-    .cat-pill.active {
-      background: var(--primary);
+    .btn-cart {
+      background: var(--navy-2);
+      color: #fff;
+      border-color: #334155;
+      font-weight: 700;
+    }
+
+    .btn-add {
+      background: var(--blue);
       color: #fff;
       font-weight: 700;
     }
 
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    /* بانر المتجر والصيانة */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .hero-banner h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+
+    .hero-banner p {
+      margin: 0 auto 16px;
+      max-width: 560px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-hero-primary {
+      background: #fff;
+      color: var(--navy);
+      font-weight: 700;
+      padding: 9px 16px;
+    }
+
+    .btn-hero-secondary {
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      padding: 9px 16px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0 10px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    /* شريط الأقسام */
+    .categories-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cat-btn {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 13px;
+    }
+
+    .cat-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* شبكة المنتجات */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 14px;
-      padding: 14px 16px 28px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .product-card {
@@ -167,28 +216,23 @@
       padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      gap: 6px;
     }
 
-    .product-img {
-      width: 100%;
-      height: 135px;
-      object-fit: cover;
+    .product-thumb-box {
+      background: #f8fafc;
       border-radius: 8px;
-      background: #f3f4f6;
-    }
-
-    .product-placeholder {
-      width: 100%;
-      height: 135px;
-      border-radius: 8px;
-      background: #f3f4f6;
-      color: var(--muted);
+      height: 125px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      overflow: hidden;
+    }
+
+    .product-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .product-cat {
@@ -196,209 +240,285 @@
       color: var(--muted);
     }
 
-    .product-name {
-      font-weight: 700;
+    .product-title {
       font-size: 15px;
+      font-weight: 700;
     }
 
     .product-price {
-      font-weight: 700;
-      color: var(--primary);
-      font-size: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--blue-dark);
     }
 
-    .card-actions {
+    .btn-buy {
+      background: var(--blue);
+      color: #fff;
+      width: 100%;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .manage-row {
       display: flex;
       gap: 6px;
-      margin-top: auto;
     }
 
-    .card-actions button {
+    .manage-row button {
       flex: 1;
-      padding: 6px 8px;
-      font-size: 13px;
+      padding: 5px 8px;
+      font-size: 12px;
     }
 
-    .empty-msg {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 28px 12px;
-      color: var(--muted);
+    .btn-edit {
+      background: #f1f5f9;
+      color: var(--text);
+      border-color: #cbd5e1;
+    }
+
+    .btn-del {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    /* قسم الصيانة */
+    .service-box {
       background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 22px;
     }
 
-    .modal-backdrop {
+    /* شريط التنقل السفلي الأصلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 0;
+      z-index: 90;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px;
+    }
+
+    .nav-item.active {
+      color: var(--blue-dark);
+    }
+
+    /* النوافذ المنبثقة */
+    .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 9999;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 999;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .modal-backdrop.open {
+    .modal-bg.open {
       display: flex;
     }
 
-    .modal-box {
-      background: var(--card);
+    .modal-card {
+      background: #fff;
       color: var(--text);
       width: 100%;
       max-width: 420px;
       border-radius: 14px;
       padding: 18px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     }
 
-    .modal-title {
-      margin: 0 0 14px;
-      font-size: 17px;
-    }
-
-    .form-group {
+    .field {
       margin-bottom: 12px;
     }
 
-    .form-group label {
+    .field label {
       display: block;
-      margin-bottom: 5px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
 
-    .form-control {
+    .field input,
+    .field select {
       width: 100%;
       padding: 8px 10px;
-      border: 1px solid #d1d5db;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-family: inherit;
       font-size: 14px;
-      background: #fff;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    .btn-cancel {
+      background: #f1f5f9;
       color: var(--text);
     }
 
-    .preview-box {
+    .btn-save {
+      background: var(--success);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .preview-img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
       margin-top: 8px;
       display: none;
     }
 
-    .preview-box.show {
+    .preview-img.show {
       display: block;
-    }
-
-    .preview-img {
-      width: 80px;
-      height: 80px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .modal-footer {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-      margin-top: 16px;
     }
   </style>
 </head>
 <body>
-  <header class="store-header">
-    <div class="brand-box">
-      <img id="brandLogoImg" class="brand-logo" src="./icon-512.png" alt="شعار بكيل فون" />
+  <header class="top-header">
+    <div class="brand-area">
+      <img id="brandLogo" class="brand-logo" src="./icon-512.png" alt="شعار بكيل فون" />
       <div>
-        <div class="brand-title">بكيل فون</div>
-        <div class="brand-subtitle">لخدمات الهواتف الذكية</div>
+        <div class="brand-name">بكيل فون</div>
+        <div class="brand-sub">لخدمات الهواتف الذكية</div>
       </div>
     </div>
 
-    <div class="header-actions">
-      <button id="openLogoModalBtn" type="button" class="btn-outline-primary">تغيير الشعار</button>
-      <button id="openAddCategoryBtn" type="button" class="btn-outline-success">+ قسم جديد</button>
-      <button id="openAddProductBtn" type="button" class="btn-primary">+ إضافة منتج</button>
+    <div class="header-btns">
+      <button id="openLogoBtn" type="button" class="btn-ghost-light">الشعار</button>
+      <button id="openCatBtn" type="button" class="btn-ghost-light">+ قسم</button>
+      <button id="openAddBtn" type="button" class="btn-add">+ إضافة منتج</button>
+      <button id="cartBtn" type="button" class="btn-cart">السلة <span id="cartCount">0</span></button>
     </div>
   </header>
 
-  <nav id="categoriesBar" class="categories-bar" aria-label="أقسام المنتجات"></nav>
+  <div class="container">
+    <section id="homeSection" class="hero-banner">
+      <h1>إكسسوارات أصلية وصيانة فورية</h1>
+      <p>تصفح أحدث السماعات والشواحن ومستلزمات الجوال، أو احجز صيانة جهازك في دقيقة واحدة.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn-hero-primary" onclick="scrollToStore()">تصفح المنتجات</button>
+        <button type="button" class="btn-hero-secondary" onclick="scrollToService()">احجز صيانة الآن</button>
+      </div>
+    </section>
 
-  <main id="productsGrid" class="products-grid"></main>
+    <div class="section-heading">
+      <h2 id="storeHeading">متجر الإكسسوارات</h2>
+    </div>
 
-  <!-- نافذة إضافة / تعديل المنتج -->
-  <div id="productModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
-    <div class="modal-box">
-      <h3 id="productModalTitle" class="modal-title">إضافة منتج جديد</h3>
+    <div id="categoriesBar" class="categories-bar"></div>
+    <div id="productsGrid" class="products-grid"></div>
+
+    <section id="serviceSection" class="service-box">
+      <h3 style="margin-top:0;">حجز صيانة وبرمجة الجوالات</h3>
+      <p style="color:var(--muted); margin-bottom:12px;">للتواصل السريع أو حجز موعد صيانة في بكيل فون:</p>
+      <button type="button" class="btn-add" onclick="alert('للتواصل المباشر: 770399931 - بكيل فون لخدمات الهواتف الذكية')">تواصل معنا</button>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" onclick="scrollToTop()">
+      <span>🏠</span>
+      <span>الرئيسية</span>
+    </button>
+    <button type="button" class="nav-item" onclick="scrollToService()">
+      <span>🛠️</span>
+      <span>الصيانة</span>
+    </button>
+    <button type="button" class="nav-item" onclick="alert('هاتف التواصل: 770399931 - بكيل فون')">
+      <span>📞</span>
+      <span>تواصل معنا</span>
+    </button>
+  </nav>
+
+  <!-- نافذة إضافة / تعديل منتج -->
+  <div id="productModal" class="modal-bg">
+    <div class="modal-card">
+      <h3 id="productModalTitle" style="margin-top:0;">إضافة منتج جديد</h3>
       <form id="productForm">
-        <input type="hidden" id="editProductId" />
-
-        <div class="form-group">
-          <label for="prodName">اسم المنتج</label>
-          <input id="prodName" type="text" class="form-control" required placeholder="مثال: سماعة بلوتوث P9 Max" />
+        <input type="hidden" id="editId" />
+        <div class="field">
+          <label for="pName">اسم المنتج</label>
+          <input id="pName" type="text" required placeholder="مثال: سماعة بلوتوث P9 Max" />
         </div>
-
-        <div class="form-group">
-          <label for="prodPrice">السعر</label>
-          <input id="prodPrice" type="number" class="form-control" required min="0" step="any" placeholder="مثال: 5500" />
+        <div class="field">
+          <label for="pPrice">السعر (ر.ي)</label>
+          <input id="pPrice" type="number" required min="0" step="any" placeholder="5500" />
         </div>
-
-        <div class="form-group">
-          <label for="prodCategory">القسم</label>
-          <select id="prodCategory" class="form-control" required></select>
+        <div class="field">
+          <label for="pCat">القسم</label>
+          <select id="pCat" required></select>
         </div>
-
-        <div class="form-group">
-          <label for="prodImageFile">صورة المنتج من الجهاز</label>
-          <input id="prodImageFile" type="file" class="form-control" accept="image/*" />
-          <div id="prodImagePreviewWrap" class="preview-box">
-            <img id="prodImagePreview" class="preview-img" src="" alt="معاينة صورة المنتج" />
-          </div>
+        <div class="field">
+          <label for="pImgFile">صورة المنتج</label>
+          <input id="pImgFile" type="file" accept="image/*" />
+          <img id="pImgPreview" class="preview-img" alt="معاينة المنتج" />
         </div>
-
-        <div class="modal-footer">
-          <button id="closeProductModalBtn" type="button" class="btn-secondary">إلغاء</button>
-          <button type="submit" class="btn-success">حفظ المنتج</button>
+        <div class="modal-actions">
+          <button type="button" id="closeProductModal" class="btn-cancel">إلغاء</button>
+          <button type="submit" class="btn-save">حفظ</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- نافذة إضافة قسم جديد -->
-  <div id="categoryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
-    <div class="modal-box">
-      <h3 id="categoryModalTitle" class="modal-title">إضافة قسم جديد</h3>
-      <form id="categoryForm">
-        <div class="form-group">
-          <label for="newCategoryName">اسم القسم</label>
-          <input id="newCategoryName" type="text" class="form-control" required placeholder="مثال: بطاريات أو باور بانك" />
+  <!-- نافذة إضافة قسم -->
+  <div id="catModal" class="modal-bg">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">إضافة قسم جديد</h3>
+      <form id="catForm">
+        <div class="field">
+          <label for="cName">اسم القسم</label>
+          <input id="cName" type="text" required placeholder="مثال: بطاريات" />
         </div>
-
-        <div class="modal-footer">
-          <button id="closeCategoryModalBtn" type="button" class="btn-secondary">إلغاء</button>
-          <button type="submit" class="btn-success">إضافة القسم</button>
+        <div class="modal-actions">
+          <button type="button" id="closeCatModal" class="btn-cancel">إلغاء</button>
+          <button type="submit" class="btn-save">إضافة</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- نافذة تغيير الشعار -->
-  <div id="logoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="logoModalTitle">
-    <div class="modal-box">
-      <h3 id="logoModalTitle" class="modal-title">تحديث صورة الشعار</h3>
+  <div id="logoModal" class="modal-bg">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">تغيير صورة الشعار</h3>
       <form id="logoForm">
-        <div class="form-group">
-          <label for="logoImageFile">اختر صورة الشعار من الجهاز</label>
-          <input id="logoImageFile" type="file" class="form-control" accept="image/*" required />
-          <div id="logoPreviewWrap" class="preview-box">
-            <img id="logoPreview" class="preview-img" src="" alt="معاينة الشعار" />
-          </div>
+        <div class="field">
+          <label for="logoFile">اختر صورة الشعار</label>
+          <input id="logoFile" type="file" accept="image/*" required />
+          <img id="logoPreview" class="preview-img" alt="معاينة الشعار" />
         </div>
-
-        <div class="modal-footer">
-          <button id="closeLogoModalBtn" type="button" class="btn-secondary">إلغاء</button>
-          <button type="submit" class="btn-primary">حفظ الشعار</button>
+        <div class="modal-actions">
+          <button type="button" id="closeLogoModal" class="btn-cancel">إلغاء</button>
+          <button type="submit" class="btn-save">حفظ الشعار</button>
         </div>
       </form>
     </div>
@@ -406,372 +526,261 @@
 
   <script>
     (() => {
-      const PRODUCTS_KEY = 'bakeel_phone25_products_v2';
-      const CATEGORIES_KEY = 'bakeel_phone25_categories_v2';
-      const LOGO_KEY = 'bakeel_phone25_logo_v2';
+      const KEY_PRODUCTS = 'bk_store_products_orig_v1';
+      const KEY_CATS = 'bk_store_cats_orig_v1';
+      const KEY_LOGO = 'bk_store_logo_orig_v1';
 
-      const defaultCategories = ['الكل', 'سماعات', 'شواحن', 'حماية وكفرات'];
-
+      const defaultCats = ['الكل', 'سماعات', 'شواحن', 'حماية وكفرات'];
       const defaultProducts = [
-        {
-          id: 'default-p47',
-          name: 'سماعة بلوتوث P47',
-          price: 3500,
-          category: 'سماعات',
-          image: ''
-        },
-        {
-          id: 'default-p9',
-          name: 'سماعة بلوتوث P9 Max',
-          price: 5500,
-          category: 'سماعات',
-          image: ''
-        }
+        { id: 'p47', name: 'سماعة بلوتوث P47', price: 3500, category: 'سماعات', image: '' },
+        { id: 'p9', name: 'سماعة بلوتوث P9 Max', price: 5500, category: 'سماعات', image: '' }
       ];
 
-      let categories = loadCategories();
-      let products = loadProducts();
-      let selectedCategory = 'الكل';
-      let currentProductImage = '';
-      let currentLogoImage = '';
+      let cats = loadJson(KEY_CATS, defaultCats);
+      if (!cats.includes('الكل')) cats = ['الكل', ...cats];
+      let products = loadJson(KEY_PRODUCTS, defaultProducts);
+      let activeCat = 'الكل';
+      let cartCount = 0;
+      let tempProductImg = '';
+      let tempLogoImg = '';
 
-      const brandLogoImg = document.getElementById('brandLogoImg');
+      const brandLogo = document.getElementById('brandLogo');
       const categoriesBar = document.getElementById('categoriesBar');
       const productsGrid = document.getElementById('productsGrid');
+      const cartCountEl = document.getElementById('cartCount');
 
       const productModal = document.getElementById('productModal');
       const productModalTitle = document.getElementById('productModalTitle');
-      const openAddProductBtn = document.getElementById('openAddProductBtn');
-      const closeProductModalBtn = document.getElementById('closeProductModalBtn');
       const productForm = document.getElementById('productForm');
-      const editProductId = document.getElementById('editProductId');
-      const prodName = document.getElementById('prodName');
-      const prodPrice = document.getElementById('prodPrice');
-      const prodCategory = document.getElementById('prodCategory');
-      const prodImageFile = document.getElementById('prodImageFile');
-      const prodImagePreviewWrap = document.getElementById('prodImagePreviewWrap');
-      const prodImagePreview = document.getElementById('prodImagePreview');
+      const editId = document.getElementById('editId');
+      const pName = document.getElementById('pName');
+      const pPrice = document.getElementById('pPrice');
+      const pCat = document.getElementById('pCat');
+      const pImgFile = document.getElementById('pImgFile');
+      const pImgPreview = document.getElementById('pImgPreview');
 
-      const categoryModal = document.getElementById('categoryModal');
-      const openAddCategoryBtn = document.getElementById('openAddCategoryBtn');
-      const closeCategoryModalBtn = document.getElementById('closeCategoryModalBtn');
-      const categoryForm = document.getElementById('categoryForm');
-      const newCategoryName = document.getElementById('newCategoryName');
+      const catModal = document.getElementById('catModal');
+      const catForm = document.getElementById('catForm');
+      const cName = document.getElementById('cName');
 
       const logoModal = document.getElementById('logoModal');
-      const openLogoModalBtn = document.getElementById('openLogoModalBtn');
-      const closeLogoModalBtn = document.getElementById('closeLogoModalBtn');
       const logoForm = document.getElementById('logoForm');
-      const logoImageFile = document.getElementById('logoImageFile');
-      const logoPreviewWrap = document.getElementById('logoPreviewWrap');
+      const logoFile = document.getElementById('logoFile');
       const logoPreview = document.getElementById('logoPreview');
 
-      function loadCategories() {
+      function loadJson(key, fallback) {
         try {
-          const raw = localStorage.getItem(CATEGORIES_KEY);
-          if (!raw) {
-            localStorage.setItem(CATEGORIES_KEY, JSON.stringify(defaultCategories));
-            return [...defaultCategories];
-          }
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed) || !parsed.length) return [...defaultCategories];
-          return parsed.includes('الكل') ? parsed : ['الكل', ...parsed];
-        } catch (err) {
-          return [...defaultCategories];
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : [...fallback];
+        } catch (e) {
+          return [...fallback];
         }
       }
 
-      function saveCategories() {
+      function saveJson(key, val) {
         try {
-          localStorage.setItem(CATEGORIES_KEY, JSON.stringify(categories));
+          localStorage.setItem(key, JSON.stringify(val));
           return true;
-        } catch (err) {
-          alert('تعذر حفظ الأقسام.');
+        } catch (e) {
+          alert('مساحة التخزين ممتلئة أو حجم الصورة كبير. جرّب صورة أصغر.');
           return false;
         }
       }
 
-      function loadProducts() {
-        try {
-          const raw = localStorage.getItem(PRODUCTS_KEY);
-          if (!raw) {
-            localStorage.setItem(PRODUCTS_KEY, JSON.stringify(defaultProducts));
-            return [...defaultProducts];
-          }
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : [...defaultProducts];
-        } catch (err) {
-          return [...defaultProducts];
-        }
-      }
-
-      function saveProducts() {
-        try {
-          localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
-          return true;
-        } catch (err) {
-          alert('تعذر حفظ المنتج! قد تكون مساحة التخزين ممتلئة أو حجم الصورة كبيراً جداً.');
-          return false;
-        }
-      }
-
-      function loadLogo() {
-        try {
-          const savedLogo = localStorage.getItem(LOGO_KEY);
-          if (savedLogo && brandLogoImg) {
-            brandLogoImg.src = savedLogo;
-          }
-        } catch (err) {}
-      }
-
-      function saveLogo(base64) {
-        try {
-          localStorage.setItem(LOGO_KEY, base64);
-          if (brandLogoImg) brandLogoImg.src = base64;
-          return true;
-        } catch (err) {
-          alert('تعذر حفظ الشعار! جرّب صورة أصغر حجماً.');
-          return false;
-        }
-      }
-
-      function escapeHtml(str) {
-        return String(str || '')
+      function esc(s) {
+        return String(s || '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
       }
 
-      function renderCategorySelect() {
-        if (!prodCategory) return;
-        const realCategories = categories.filter((c) => c !== 'الكل');
-        prodCategory.innerHTML = realCategories
-          .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
-          .join('');
-      }
+      function renderCats() {
+        categoriesBar.innerHTML = cats.map((c) => {
+          const cls = c === activeCat ? 'cat-btn active' : 'cat-btn';
+          return `<button type="button" class="${cls}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`;
+        }).join('');
 
-      function renderCategoriesBar() {
-        if (!categoriesBar) return;
-        categoriesBar.innerHTML = categories
-          .map((cat) => {
-            const active = cat === selectedCategory ? ' active' : '';
-            return `<button type="button" class="cat-pill${active}" onclick="selectCategory('${escapeHtml(cat)}')">${escapeHtml(cat)}</button>`;
-          })
-          .join('');
+        const realCats = cats.filter((c) => c !== 'الكل');
+        pCat.innerHTML = realCats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
       }
 
       function renderProducts() {
-        if (!productsGrid) return;
-        const filtered = selectedCategory === 'الكل'
-          ? products
-          : products.filter((p) => p.category === selectedCategory);
-
-        if (!filtered.length) {
-          productsGrid.innerHTML = '<div class="empty-msg">لا توجد منتجات في هذا القسم حالياً.</div>';
+        const list = activeCat === 'الكل' ? products : products.filter((p) => p.category === activeCat);
+        if (!list.length) {
+          productsGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:20px; color:#64748b;">لا توجد منتجات في هذا القسم.</div>';
           return;
         }
 
-        productsGrid.innerHTML = filtered.map((p) => {
-          const imgHtml = p.image
-            ? `<img class="product-img" src="${p.image}" alt="${escapeHtml(p.name)}" />`
-            : `<div class="product-placeholder">بدون صورة</div>`;
+        productsGrid.innerHTML = list.map((p) => {
+          const imgTag = p.image
+            ? `<img src="${p.image}" alt="${esc(p.name)}" />`
+            : `<span style="font-size:28px;">🎧</span>`;
 
           return `
-            <article class="product-card">
-              ${imgHtml}
-              <div class="product-cat">${escapeHtml(p.category)}</div>
-              <div class="product-name">${escapeHtml(p.name)}</div>
+            <div class="product-card">
+              <div class="product-thumb-box">${imgTag}</div>
+              <div class="product-cat">${esc(p.category)}</div>
+              <div class="product-title">${esc(p.name)}</div>
               <div class="product-price">${Number(p.price).toLocaleString()} ر.ي</div>
-              <div class="card-actions">
-                <button type="button" class="btn-outline-primary" onclick="editProduct('${escapeHtml(p.id)}')">تعديل</button>
-                <button type="button" class="btn-danger" onclick="deleteProduct('${escapeHtml(p.id)}')">حذف</button>
+              <button type="button" class="btn-buy" onclick="addToCart()">أضف إلى السلة</button>
+              <div class="manage-row">
+                <button type="button" class="btn-edit" onclick="startEdit('${esc(p.id)}')">تعديل</button>
+                <button type="button" class="btn-del" onclick="removeProd('${esc(p.id)}')">حذف</button>
               </div>
-            </article>
+            </div>
           `;
         }).join('');
       }
 
-      function openProductModal(mode, product = null) {
-        renderCategorySelect();
+      function openProdModal(mode, prod = null) {
         productForm.reset();
-        prodImageFile.value = '';
-
-        if (mode === 'edit' && product) {
+        pImgFile.value = '';
+        if (mode === 'edit' && prod) {
           productModalTitle.textContent = 'تعديل المنتج';
-          editProductId.value = product.id;
-          prodName.value = product.name;
-          prodPrice.value = product.price;
-          prodCategory.value = product.category || categories.find((c) => c !== 'الكل') || '';
-          currentProductImage = product.image || '';
+          editId.value = prod.id;
+          pName.value = prod.name;
+          pPrice.value = prod.price;
+          pCat.value = prod.category;
+          tempProductImg = prod.image || '';
         } else {
           productModalTitle.textContent = 'إضافة منتج جديد';
-          editProductId.value = '';
-          currentProductImage = '';
-          if (selectedCategory !== 'الكل' && categories.includes(selectedCategory)) {
-            prodCategory.value = selectedCategory;
-          }
+          editId.value = '';
+          tempProductImg = '';
+          if (activeCat !== 'الكل') pCat.value = activeCat;
         }
-
-        if (currentProductImage) {
-          prodImagePreview.src = currentProductImage;
-          prodImagePreviewWrap.classList.add('show');
+        if (tempProductImg) {
+          pImgPreview.src = tempProductImg;
+          pImgPreview.classList.add('show');
         } else {
-          prodImagePreview.src = '';
-          prodImagePreviewWrap.classList.remove('show');
+          pImgPreview.src = '';
+          pImgPreview.classList.remove('show');
         }
-
         productModal.classList.add('open');
       }
 
-      function closeProductModal() {
-        productModal.classList.remove('open');
-      }
-
-      prodImageFile.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          currentProductImage = String(reader.result || '');
-          prodImagePreview.src = currentProductImage;
-          prodImagePreviewWrap.classList.add('show');
+      pImgFile.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          tempProductImg = String(r.result || '');
+          pImgPreview.src = tempProductImg;
+          pImgPreview.classList.add('show');
         };
-        reader.readAsDataURL(file);
+        r.readAsDataURL(f);
       });
 
       productForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const id = editProductId.value.trim();
-        const name = prodName.value.trim();
-        const price = Number(prodPrice.value);
-        const category = prodCategory.value;
+        const idVal = editId.value.trim();
+        const nameVal = pName.value.trim();
+        const priceVal = Number(pPrice.value);
+        const catVal = pCat.value;
+        if (!nameVal || isNaN(priceVal)) return;
 
-        if (!name || isNaN(price)) return;
-
-        if (id) {
-          const idx = products.findIndex((item) => item.id === id);
-          if (idx !== -1) {
-            products[idx] = {
-              ...products[idx],
-              name,
-              price,
-              category,
-              image: currentProductImage
-            };
-          }
+        if (idVal) {
+          const i = products.findIndex((x) => x.id === idVal);
+          if (i !== -1) products[i] = { ...products[i], name: nameVal, price: priceVal, category: catVal, image: tempProductImg };
         } else {
-          products.unshift({
-            id: 'prod-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-            name,
-            price,
-            category,
-            image: currentProductImage
-          });
+          products.unshift({ id: 'p-' + Date.now(), name: nameVal, price: priceVal, category: catVal, image: tempProductImg });
         }
-
-        if (saveProducts()) {
+        if (saveJson(KEY_PRODUCTS, products)) {
           renderProducts();
-          closeProductModal();
+          productModal.classList.remove('open');
         }
       });
 
-      openAddCategoryBtn.addEventListener('click', () => {
-        categoryForm.reset();
-        categoryModal.classList.add('open');
-      });
+      document.getElementById('openAddBtn').addEventListener('click', () => openProdModal('add'));
+      document.getElementById('closeProductModal').addEventListener('click', () => productModal.classList.remove('open'));
 
-      closeCategoryModalBtn.addEventListener('click', () => {
-        categoryModal.classList.remove('open');
+      document.getElementById('openCatBtn').addEventListener('click', () => {
+        catForm.reset();
+        catModal.classList.add('open');
       });
+      document.getElementById('closeCatModal').addEventListener('click', () => catModal.classList.remove('open'));
 
-      categoryForm.addEventListener('submit', (e) => {
+      catForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = newCategoryName.value.trim();
-        if (!name) return;
-        if (!categories.includes(name)) {
-          categories.push(name);
-          saveCategories();
+        const val = cName.value.trim();
+        if (!val) return;
+        if (!cats.includes(val)) {
+          cats.push(val);
+          saveJson(KEY_CATS, cats);
         }
-        selectedCategory = name;
-        renderCategoriesBar();
-        renderCategorySelect();
+        activeCat = val;
+        renderCats();
         renderProducts();
-        categoryModal.classList.remove('open');
+        catModal.classList.remove('open');
       });
 
-      openLogoModalBtn.addEventListener('click', () => {
+      document.getElementById('openLogoBtn').addEventListener('click', () => {
         logoForm.reset();
-        currentLogoImage = '';
+        tempLogoImg = '';
         logoPreview.src = '';
-        logoPreviewWrap.classList.remove('show');
+        logoPreview.classList.remove('show');
         logoModal.classList.add('open');
       });
+      document.getElementById('closeLogoModal').addEventListener('click', () => logoModal.classList.remove('open'));
 
-      closeLogoModalBtn.addEventListener('click', () => {
-        logoModal.classList.remove('open');
-      });
-
-      logoImageFile.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          currentLogoImage = String(reader.result || '');
-          logoPreview.src = currentLogoImage;
-          logoPreviewWrap.classList.add('show');
+      logoFile.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          tempLogoImg = String(r.result || '');
+          logoPreview.src = tempLogoImg;
+          logoPreview.classList.add('show');
         };
-        reader.readAsDataURL(file);
+        r.readAsDataURL(f);
       });
 
       logoForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        if (!currentLogoImage) return;
-        if (saveLogo(currentLogoImage)) {
+        if (!tempLogoImg) return;
+        try {
+          localStorage.setItem(KEY_LOGO, tempLogoImg);
+          brandLogo.src = tempLogoImg;
           logoModal.classList.remove('open');
+        } catch (err) {
+          alert('تعذر حفظ الشعار، جرّب صورة أصغر.');
         }
       });
 
-      window.selectCategory = function (cat) {
-        selectedCategory = cat;
-        renderCategoriesBar();
+      window.setCat = (c) => {
+        activeCat = c;
+        renderCats();
         renderProducts();
       };
 
-      window.editProduct = function (id) {
-        const target = products.find((item) => item.id === id);
-        if (!target) return;
-        openProductModal('edit', target);
+      window.startEdit = (id) => {
+        const target = products.find((x) => x.id === id);
+        if (target) openProdModal('edit', target);
       };
 
-      window.deleteProduct = function (id) {
-        const target = products.find((item) => item.id === id);
-        const label = target ? `«${target.name}»` : 'هذا المنتج';
-        if (!confirm(`هل أنت متأكد من حذف ${label}؟`)) return;
-        products = products.filter((item) => item.id !== id);
-        if (saveProducts()) {
-          renderProducts();
-        }
+      window.removeProd = (id) => {
+        if (!confirm('هل تريد حذف هذا المنتج؟')) return;
+        products = products.filter((x) => x.id !== id);
+        if (saveJson(KEY_PRODUCTS, products)) renderProducts();
       };
 
-      openAddProductBtn.addEventListener('click', () => openProductModal('add'));
-      closeProductModalBtn.addEventListener('click', closeProductModal);
+      window.addToCart = () => {
+        cartCount += 1;
+        cartCountEl.textContent = String(cartCount);
+      };
 
-      [productModal, categoryModal, logoModal].forEach((m) => {
-        m.addEventListener('click', (e) => {
-          if (e.target === m) m.classList.remove('open');
-        });
-      });
+      window.scrollToStore = () => document.getElementById('storeHeading').scrollIntoView({ behavior: 'smooth' });
+      window.scrollToService = () => document.getElementById('serviceSection').scrollIntoView({ behavior: 'smooth' });
+      window.scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./service-worker.js').catch(() => {});
-        });
+        window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
       }
 
-      loadLogo();
-      renderCategoriesBar();
-      renderCategorySelect();
+      const savedLogo = localStorage.getItem(KEY_LOGO);
+      if (savedLogo) brandLogo.src = savedLogo;
+
+      renderCats();
       renderProducts();
     })();
   </script>
