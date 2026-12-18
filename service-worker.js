@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bk-phone-v3';
+const CACHE_NAME = 'bk-phone-v4';
 const ASSETS = [
   './',
   './index.html',
