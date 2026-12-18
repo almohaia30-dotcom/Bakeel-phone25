@@ -33,6 +33,23 @@
       color: var(--text);
     }
 
+    /* إخفاء عناصر الإدارة افتراضياً عن العميل */
+    .admin-only {
+      display: none !important;
+    }
+
+    body.is-admin .admin-only {
+      display: initial;
+    }
+
+    body.is-admin .admin-only-flex {
+      display: flex !important;
+    }
+
+    .admin-only-flex {
+      display: none !important;
+    }
+
     /* الهيدر الداكن */
     .top-header {
       background: var(--navy);
@@ -52,6 +69,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      user-select: none;
+      cursor: pointer;
     }
 
     .brand-logo {
@@ -406,7 +425,6 @@
     }
 
     .manage-row {
-      display: flex;
       gap: 6px;
     }
 
@@ -480,11 +498,6 @@
       color: #fff;
       font-weight: 700;
       font-size: 13px;
-      transition: 0.15s ease;
-    }
-
-    .social-link-btn:active {
-      transform: scale(0.98);
     }
 
     .social-fb {
@@ -621,7 +634,7 @@
 </head>
 <body>
   <header class="top-header">
-    <div class="brand-area">
+    <div id="brandTrigger" class="brand-area" title="اضغط مطولاً لفتح وضع الإدارة">
       <img id="brandLogo" class="brand-logo" src="./icon-512.png" alt="شعار بكيل فون" />
       <div>
         <div class="brand-name">بكيل فون</div>
@@ -630,9 +643,10 @@
     </div>
 
     <div class="header-btns">
-      <button id="openLogoBtn" type="button" class="btn-ghost-light">الشعار</button>
-      <button id="openCatBtn" type="button" class="btn-ghost-light">+ قسم</button>
-      <button id="openAddBtn" type="button" class="btn-add">+ إضافة منتج</button>
+      <button id="openLogoBtn" type="button" class="btn-ghost-light admin-only">الشعار</button>
+      <button id="openCatBtn" type="button" class="btn-ghost-light admin-only">+ قسم</button>
+      <button id="openAddBtn" type="button" class="btn-add admin-only">+ إضافة منتج</button>
+      <button id="exitAdminBtn" type="button" class="btn-ghost-light admin-only">خروج</button>
       <button id="cartBtn" type="button" class="btn-cart">السلة <span id="cartCount">0</span></button>
     </div>
   </header>
@@ -642,7 +656,7 @@
     <section id="storiesSection" class="stories-section">
       <div class="stories-header">
         <span class="stories-label">حالات المنتجات والإعلانات</span>
-        <button id="openAddStoryBtn" type="button" class="btn-story-add">+ حالة جديدة</button>
+        <button id="openAddStoryBtn" type="button" class="btn-story-add admin-only">+ حالة جديدة</button>
       </div>
       <div id="storiesBar" class="stories-bar"></div>
     </section>
@@ -707,14 +721,14 @@
       </form>
 
       <div id="repairMessage" style="margin-top:10px; font-size:13px; font-weight:700; color:var(--success);"></div>
-      <div id="repairRequestsList" style="margin-top:14px; display:flex; flex-direction:column; gap:8px;"></div>
+      <div id="repairRequestsList" class="admin-only" style="margin-top:14px; display:flex; flex-direction:column; gap:8px;"></div>
     </section>
 
     <!-- قسم أيقونات المتابعة على شبكات التواصل -->
     <section id="socialSection" class="social-box">
       <div class="social-header">
         <h3 style="margin:0;">تابعنا على منصات التواصل</h3>
-        <button id="openSocialModalBtn" type="button" class="btn-edit" style="padding:5px 10px; font-size:12px;">تعديل الروابط</button>
+        <button id="openSocialModalBtn" type="button" class="btn-edit admin-only" style="padding:5px 10px; font-size:12px;">تعديل الروابط</button>
       </div>
       <div class="social-icons-row">
         <a id="fbLink" class="social-link-btn social-fb" href="https://www.facebook.com/bakeelphone25" target="_blank" rel="noopener noreferrer">
@@ -755,6 +769,23 @@
       <span>تواصل معنا</span>
     </button>
   </nav>
+
+  <!-- نافذة تسجيل الدخول لوضع الإدارة -->
+  <div id="adminLoginModal" class="modal-bg">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">دخول وضع الإدارة</h3>
+      <form id="adminLoginForm">
+        <div class="field">
+          <label for="adminPinInput">أدخل رمز الإدارة</label>
+          <input id="adminPinInput" type="password" required placeholder="أدخل الرمز السري" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="closeAdminLoginModal" class="btn-cancel">إلغاء</button>
+          <button type="submit" class="btn-save">تفعيل الإدارة</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- نافذة تعديل روابط التواصل الاجتماعي -->
   <div id="socialModal" class="modal-bg">
@@ -820,7 +851,7 @@
     <div class="modal-card">
       <div class="story-viewer-top">
         <span id="viewStoryBadge" class="story-tag">جديد</span>
-        <button type="button" id="deleteCurrentStoryBtn" class="btn-del" style="padding:5px 10px; font-size:12px;">حذف الحالة</button>
+        <button type="button" id="deleteCurrentStoryBtn" class="btn-del admin-only" style="padding:5px 10px; font-size:12px;">حذف الحالة</button>
       </div>
       <img id="viewStoryImg" class="story-viewer-img" alt="عرض الحالة" />
       <h3 id="viewStoryTitle" style="margin:12px 0 6px;"></h3>
@@ -913,6 +944,10 @@
 
   <script>
     (() => {
+      // غيّر رمز الإدارة هذا إلى رمز سري خاص بك
+      const ADMIN_PIN = '2525';
+      const ADMIN_SESSION_KEY = 'bk_admin_unlocked_v1';
+
       const KEY_PRODUCTS = 'bk_store_products_v4';
       const KEY_CATS = 'bk_store_cats_v4';
       const KEY_LOGO = 'bk_store_logo_v4';
@@ -1002,6 +1037,7 @@
         }
       ];
 
+      let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
       let cats = loadCats();
       let products = loadJson(KEY_PRODUCTS, defaultProducts);
       let stories = loadJson(KEY_STORIES, defaultStories);
@@ -1015,10 +1051,16 @@
       let tempStoryImg = '';
       let tempCatImg = '';
 
+      const brandTrigger = document.getElementById('brandTrigger');
       const brandLogo = document.getElementById('brandLogo');
       const categoriesBar = document.getElementById('categoriesBar');
       const productsGrid = document.getElementById('productsGrid');
       const cartCountEl = document.getElementById('cartCount');
+
+      const adminLoginModal = document.getElementById('adminLoginModal');
+      const adminLoginForm = document.getElementById('adminLoginForm');
+      const adminPinInput = document.getElementById('adminPinInput');
+      const exitAdminBtn = document.getElementById('exitAdminBtn');
 
       const fbLink = document.getElementById('fbLink');
       const igLink = document.getElementById('igLink');
@@ -1075,6 +1117,54 @@
       const repNotes = document.getElementById('repNotes');
       const repairMessage = document.getElementById('repairMessage');
       const repairRequestsList = document.getElementById('repairRequestsList');
+
+      function applyAdminMode() {
+        document.body.classList.toggle('is-admin', isAdmin);
+      }
+
+      function promptAdminLogin() {
+        adminLoginForm.reset();
+        adminLoginModal.classList.add('open');
+      }
+
+      // الضغط المطول على الشعار لفتح نافذة رمز الإدارة
+      let pressTimer = null;
+      brandTrigger.addEventListener('pointerdown', () => {
+        pressTimer = setTimeout(() => {
+          if (!isAdmin) promptAdminLogin();
+        }, 700);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => {
+        brandTrigger.addEventListener(ev, () => clearTimeout(pressTimer));
+      });
+
+      // دعم فتح نافذة الرمز عبر ?admin=1 في الرابط
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1' && !isAdmin) {
+        window.addEventListener('load', () => promptAdminLogin());
+      }
+
+      document.getElementById('closeAdminLoginModal').addEventListener('click', () => {
+        adminLoginModal.classList.remove('open');
+      });
+
+      adminLoginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (adminPinInput.value.trim() === ADMIN_PIN) {
+          isAdmin = true;
+          sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+          applyAdminMode();
+          adminLoginModal.classList.remove('open');
+        } else {
+          alert('رمز الإدارة غير صحيح.');
+        }
+      });
+
+      exitAdminBtn.addEventListener('click', () => {
+        isAdmin = false;
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        applyAdminMode();
+      });
 
       function loadSocial() {
         try {
@@ -1158,7 +1248,7 @@
       function renderStories() {
         if (!storiesBar) return;
         if (!stories.length) {
-          storiesBar.innerHTML = '<div style="font-size:13px; color:var(--muted); padding:6px 0;">لا توجد حالات حالياً. أضف حالة جديدة لعرض منتجاتك وإعلاناتك.</div>';
+          storiesBar.innerHTML = '<div style="font-size:13px; color:var(--muted); padding:6px 0;">لا توجد حالات حالياً.</div>';
           return;
         }
 
@@ -1214,7 +1304,7 @@
               <div class="product-title">${esc(p.name)}</div>
               <div class="product-price">${Number(p.price).toLocaleString()} ر.ي</div>
               <button type="button" class="btn-buy" onclick="addToCart()">أضف إلى السلة</button>
-              <div class="manage-row">
+              <div class="manage-row admin-only-flex">
                 <button type="button" class="btn-edit" onclick="startEdit('${esc(p.id)}')">تعديل</button>
                 <button type="button" class="btn-del" onclick="removeProd('${esc(p.id)}')">حذف</button>
               </div>
@@ -1243,6 +1333,7 @@
       }
 
       document.getElementById('openSocialModalBtn').addEventListener('click', () => {
+        if (!isAdmin) return;
         inputFbUrl.value = social.facebook || '';
         inputIgUrl.value = social.instagram || '';
         inputTtUrl.value = social.tiktok || '';
@@ -1255,6 +1346,7 @@
 
       socialForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        if (!isAdmin) return;
         social = {
           facebook: inputFbUrl.value.trim() || defaultSocial.facebook,
           instagram: inputIgUrl.value.trim() || defaultSocial.instagram,
@@ -1282,13 +1374,14 @@
           repairs.unshift(item);
           if (saveJson(KEY_REPAIRS, repairs)) {
             repairForm.reset();
-            repairMessage.textContent = 'تم تسجيل طلب الصيانة بنجاح.';
+            repairMessage.textContent = 'تم إرسال طلب الصيانة بنجاح. سنتواصل معك قريباً.';
             renderRepairs();
           }
         });
       }
 
       window.deleteRepair = (id) => {
+        if (!isAdmin) return;
         if (!confirm('هل تريد حذف طلب الصيانة هذا؟')) return;
         repairs = repairs.filter((x) => x.id !== id);
         if (saveJson(KEY_REPAIRS, repairs)) {
@@ -1297,6 +1390,7 @@
       };
 
       document.getElementById('openAddStoryBtn').addEventListener('click', () => {
+        if (!isAdmin) return;
         storyForm.reset();
         storyImgFile.value = '';
         tempStoryImg = '';
@@ -1323,6 +1417,7 @@
 
       storyForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        if (!isAdmin) return;
         const titleVal = storyTitle.value.trim();
         if (!titleVal || !tempStoryImg) return;
 
@@ -1357,7 +1452,7 @@
       });
 
       deleteCurrentStoryBtn.addEventListener('click', () => {
-        if (!activeStoryId) return;
+        if (!isAdmin || !activeStoryId) return;
         if (!confirm('هل تريد حذف هذه الحالة؟')) return;
         stories = stories.filter((s) => s.id !== activeStoryId);
         if (saveJson(KEY_STORIES, stories)) {
@@ -1368,6 +1463,7 @@
       });
 
       function openProdModal(mode, prod = null) {
+        if (!isAdmin) return;
         productForm.reset();
         pImgFile.value = '';
         if (mode === 'edit' && prod) {
@@ -1407,6 +1503,7 @@
 
       productForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        if (!isAdmin) return;
         const idVal = editId.value.trim();
         const nameVal = pName.value.trim();
         const priceVal = Number(pPrice.value);
@@ -1429,6 +1526,7 @@
       document.getElementById('closeProductModal').addEventListener('click', () => productModal.classList.remove('open'));
 
       document.getElementById('openCatBtn').addEventListener('click', () => {
+        if (!isAdmin) return;
         catForm.reset();
         cImgFile.value = '';
         tempCatImg = '';
@@ -1452,6 +1550,7 @@
 
       catForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        if (!isAdmin) return;
         const val = cName.value.trim();
         if (!val) return;
         const existingIndex = cats.findIndex((c) => c.name === val);
@@ -1477,6 +1576,7 @@
       });
 
       document.getElementById('openLogoBtn').addEventListener('click', () => {
+        if (!isAdmin) return;
         logoForm.reset();
         tempLogoImg = '';
         logoPreview.src = '';
@@ -1499,7 +1599,7 @@
 
       logoForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        if (!tempLogoImg) return;
+        if (!isAdmin || !tempLogoImg) return;
         try {
           localStorage.setItem(KEY_LOGO, tempLogoImg);
           brandLogo.src = tempLogoImg;
@@ -1516,11 +1616,13 @@
       };
 
       window.startEdit = (id) => {
+        if (!isAdmin) return;
         const target = products.find((x) => x.id === id);
         if (target) openProdModal('edit', target);
       };
 
       window.removeProd = (id) => {
+        if (!isAdmin) return;
         if (!confirm('هل تريد حذف هذا المنتج؟')) return;
         products = products.filter((x) => x.id !== id);
         if (saveJson(KEY_PRODUCTS, products)) renderProducts();
@@ -1536,7 +1638,7 @@
       window.scrollToSocial = () => document.getElementById('socialSection').scrollIntoView({ behavior: 'smooth' });
       window.scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
-      [socialModal, storyCreateModal, storyViewModal, productModal, catModal, logoModal].forEach((m) => {
+      [adminLoginModal, socialModal, storyCreateModal, storyViewModal, productModal, catModal, logoModal].forEach((m) => {
         m.addEventListener('click', (e) => {
           if (e.target === m) m.classList.remove('open');
         });
@@ -1549,6 +1651,7 @@
       const savedLogo = localStorage.getItem(KEY_LOGO);
       if (savedLogo) brandLogo.src = savedLogo;
 
+      applyAdminMode();
       applySocialLinks();
       renderStories();
       renderCats();
