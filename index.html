@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بكيل فون | لخدمات الهواتف الذكية</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0f172a;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --success: #16a34a;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 70px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand h1 { font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
+    .brand span { font-size: 0.72rem; color: #94a3b8; }
+
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .btn-icon {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+
+    /* Layout & Sections */
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0284c7 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .hero h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+    .hero p { font-size: 0.95rem; color: #e0f2fe; margin-bottom: 18px; }
+    .hero-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-light { background: #fff; color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; width: 100%; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+
+    /* Categories Filter */
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+    }
+    .card-img {
+      height: 110px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    .card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+    .card .cat { font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; }
+    .card .price { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: 10px; }
+
+    /* Forms */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .panel h2 { font-size: 1.2rem; margin-bottom: 12px; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(2,132,199,0.25); border-color: var(--accent); }
+
+    /* Services List */
+    .service-list { display: grid; gap: 8px; margin-top: 12px; }
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      z-index: 100;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--accent); }
+    .nav-btn span.ico { font-size: 1.2rem; }
+
+    /* Cart Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 20px 20px 0 0;
+      padding: 20px;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 8px;
+      border: 1px solid var(--border); background: #f8fafc;
+      font-weight: 800; cursor: pointer;
+    }
+    .total-row {
+      display: flex; justify-content: space-between;
+      font-size: 1.1rem; font-weight: 800;
+      margin: 14px 0;
+    }
+    .install-banner {
+      display: none;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>بكيل فون</h1>
+      <span>لخدمات الهواتف الذكية</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon" onclick="openCart()">
+        🛒 السلة <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="install-banner" id="installBanner">
+      <span>📲 ثبّت التطبيق على شاشة جوالك للوصول السريع</span>
+      <button class="btn btn-primary" style="padding:5px 12px;font-size:0.8rem" id="installBtn">تثبيت</button>
+    </div>
+
+    <!-- Home & Catalog Section -->
+    <section id="sec-home" class="section active">
+      <div class="hero">
+        <h2>إكسسوارات أصلية وصيانة فورية</h2>
+        <p>تصفح أحدث السماعات والشواحن ومستلزمات الجوال، أو احجز صيانة جهازك في دقيقة واحدة.</p>
+        <div class="hero-btns">
+          <button class="btn btn-light" onclick="scrollToProducts()">تصفح المنتجات</button>
+          <button class="btn btn-primary" onclick="switchTab('maintenance')">احجز صيانة الآن</button>
+        </div>
+      </div>
+
+      <h2 id="productsTitle" style="font-size:1.15rem;margin-bottom:10px;">متجر الإكسسوارات</h2>
+      <div class="filters" id="filterChips">
+        <button class="chip active" onclick="filterProducts('الكل', this)">الكل</button>
+        <button class="chip" onclick="filterProducts('سماعات', this)">سماعات</button>
+        <button class="chip" onclick="filterProducts('شواحن', this)">شواحن</button>
+        <button class="chip" onclick="filterProducts('حماية', this)">حماية وكفرات</button>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- Maintenance Section -->
+    <section id="sec-maintenance" class="section">
+      <div class="panel">
+        <h2>🛠️ حجز موعد صيانة</h2>
+        <form id="maintenanceForm" onsubmit="sendMaintenance(event)">
+          <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input type="text" id="mName" required placeholder="أدخل اسمك" />
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input type="tel" id="mPhone" required placeholder="77xxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label>نوع وموديل الجهاز</label>
+            <input type="text" id="mModel" required placeholder="مثال: iPhone 13 أو Samsung A54" />
+          </div>
+          <div class="form-group">
+            <label>نوع العطل</label>
+            <select id="mIssue" required>
+              <option value="تغيير شاشة">تغيير شاشة</option>
+              <option value="تغيير بطارية">تغيير بطارية</option>
+              <option value="مدخل شحن">إصلاح مدخل شحن</option>
+              <option value="برمجة وسوفتوير">برمجة وسوفتوير</option>
+              <option value="عطل آخر">عطل آخر</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>وصف مختصر للمشكلة</label>
+            <textarea id="mNotes" rows="3" placeholder="اكتب أي تفاصيل إضافية..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-success">إرسال الحجز عبر واتساب</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>الخدمات الشائعة</h2>
+        <div class="service-list">
+          <div class="service-item"><span>فحص الأعطال وتحديد التكلفة</span><strong>فوري</strong></div>
+          <div class="service-item"><span>تغيير الشاشات والبطاريات</span><strong>خلال 30–60 دقيقة</strong></div>
+          <div class="service-item"><span>إصلاح مداخل الشحن والصوت</span><strong>خلال ساعة</strong></div>
+          <div class="service-item"><span>سوفتوير وتحديثات وفك حسابات</span><strong>متاح يومياً</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="sec-contact" class="section">
+      <div class="panel">
+        <h2>📍 موقع المحل والتواصل</h2>
+        <p style="margin-bottom:10px;color:var(--muted);">يسعدنا زيارتكم أو تواصلكم المباشر للاستفسار عن الأسعار وتوفر القطع.</p>
+        <div class="service-list" style="margin-bottom:14px;">
+          <div class="service-item"><span>رقم الهاتف / واتساب</span><strong dir="ltr">770399931</strong></div>
+          <div class="service-item"><span>ساعات العمل</span><strong>يومياً 9 ص – 11 م</strong></div>
+        </div>
+        <a href="https://wa.me/967770399931" target="_blank" style="text-decoration:none;">
+          <button class="btn btn-success">تواصل معنا على واتساب</button>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Modal -->
+  <div class="modal-backdrop" id="cartModal" onclick="if(event.target===this) closeCart()">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>سلة الطلبات</h3>
+        <button class="btn btn-outline" style="padding:4px 10px;" onclick="closeCart()">إغلاق</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="total-row">
+        <span>الإجمالي:</span>
+        <span id="cartTotal">0 ر.ي</span>
+      </div>
+      <div class="form-group">
+        <label>اسم العميل</label>
+        <input type="text" id="cName" placeholder="الاسم للاستلام" />
+      </div>
+      <div class="form-group">
+        <label>ملاحظات أو العنوان (اختياري)</label>
+        <input type="text" id="cAddress" placeholder="استلام من المحل أو عنوان التوصيل" />
+      </div>
+      <button class="btn btn-success" onclick="sendCartOrder()">إرسال الطلب عبر واتساب</button>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+      <span class="ico">🏠</span><span>الرئيسية</span>
+    </button>
+    <button class="nav-btn" id="nav-maintenance" onclick="switchTab('maintenance')">
+      <span class="ico">🛠️</span><span>الصيانة</span>
+    </button>
+    <button class="nav-btn" id="nav-contact" onclick="switchTab('contact')">
+      <span class="ico">📞</span><span>تواصل معنا</span>
+    </button>
+  </nav>
+
+  <script>
+    // إعدادات المحل
+    const WHATSAPP_NUMBER = '967770399931'; // غيّر الرقم إلى رقمك الدولي بدون +
+    const CURRENCY = 'ر.ي';
+
+    // قائمة المنتجات (يمكنك تعديلها أو الإضافة عليها)
+    const PRODUCTS = [
+      { id: 1, name: 'سماعة بلوتوث P47', category: 'سماعات', price: 3500, icon: '🎧' },
+      { id: 2, name: 'سماعة بلوتوث P9 Max', category: 'سماعات', price: 5500, icon: '🎧' },
+      { id: 3, name: 'شاحن سريع Type-C 20W', category: 'شواحن', price: 4000, icon: '🔌' },
+      { id: 4, name: 'كابل شحن أصلي مقاوم للقطع', category: 'شواحن', price: 1500, icon: '🔋' },
+      { id: 5, name: 'واقي شاشة ضد الكسر', category: 'حماية', price: 1000, icon: '📱' },
+      { id: 6, name: 'كفر سيليكون شفاف', category: 'حماية', price: 1200, icon: '🛡️' },
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('bk_cart') || '[]');
+    let currentFilter = 'الكل';
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const list = currentFilter === 'الكل' ? PRODUCTS : PRODUCTS.filter(p => p.category === currentFilter);
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <div>
+            <div class="card-img">${p.icon}</div>
+            <div class="cat">${p.category}</div>
+            <h3>${p.name}</h3>
+            <div class="price">${p.price.toLocaleString()} ${CURRENCY}</div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;padding:8px;" onclick="addToCart(${p.id})">أضف للسلة</button>
+        </div>
+      `).join('');
+    }
+
+    function filterProducts(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ ...prod, qty: 1 });
+      saveCart();
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem('bk_cart', JSON.stringify(cart));
+      document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function renderCart() {
+      const box = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        box.innerHTML = '<p style="text-align:center;color:#64748b;padding:16px 0;">السلة فارغة حالياً</p>';
+        document.getElementById('cartTotal').textContent = `0 ${CURRENCY}`;
+        return;
+      }
+      box.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <div>
+            <strong>${i.name}</strong>
+            <div style="font-size:0.82rem;color:#64748b;">${i.price.toLocaleString()} ${CURRENCY}</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="updateQty(${i.id}, -1)">-</button>
+            <span>${i.qty}</span>
+            <button class="qty-btn" onclick="updateQty(${i.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cartTotal').textContent = `${total.toLocaleString()} ${CURRENCY}`;
+    }
+
+    function openCart() { renderCart(); document.getElementById('cartModal').classList.add('open'); }
+    function closeCart() { document.getElementById('cartModal').classList.remove('open'); }
+
+    function sendCartOrder() {
+      if (cart.length === 0) return alert('السلة فارغة!');
+      const name = document.getElementById('cName').value.trim() || 'غير محدد';
+      const address = document.getElementById('cAddress').value.trim() || 'استلام من المحل';
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const lines = cart.map(i => `• ${i.name} (الكمية: ${i.qty}) = ${(i.price * i.qty).toLocaleString()} ${CURRENCY}`).join('\n');
+      const msg = `مرحباً، أرغب في تأكيد طلب إكسسوارات:\n\n${lines}\n\nالإجمالي: ${total.toLocaleString()} ${CURRENCY}\nالاسم: ${name}\nالاستلام/العنوان: ${address}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function sendMaintenance(e) {
+      e.preventDefault();
+      const ticket = 'M-' + Math.floor(1000 + Math.random() * 9000);
+      const name = document.getElementById('mName').value.trim();
+      const phone = document.getElementById('mPhone').value.trim();
+      const model = document.getElementById('mModel').value.trim();
+      const issue = document.getElementById('mIssue').value;
+      const notes = document.getElementById('mNotes').value.trim() || 'لا توجد';
+      const msg = `🛠️ حجز صيانة جديد\nرقم التذكرة: ${ticket}\nالاسم: ${name}\nالهاتف: ${phone}\nالجهاز: ${model}\nنوع العطل: ${issue}\nملاحظات: ${notes}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`sec-${tab}`).classList.add('active');
+      document.getElementById(`nav-${tab}`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToProducts() {
+      document.getElementById('productsTitle').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // تسجيل Service Worker وتفعيل زر التثبيت (PWA)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js').catch(() => {});
+      });
+    }
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner').style.display = 'flex';
+    });
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBanner').style.display = 'none';
+    });
+
+    renderProducts();
+    saveCart();
+  </script>
+</body>
+</html>
