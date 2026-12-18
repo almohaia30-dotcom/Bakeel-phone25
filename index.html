@@ -115,7 +115,7 @@
       padding: 14px 16px;
     }
 
-    /* شريط الحالة للمنتجات الجديدة والإعلانات */
+    /* شريط الحالة */
     .stories-section {
       background: var(--card);
       border: 1px solid var(--border);
@@ -151,7 +151,6 @@
       gap: 12px;
       overflow-x: auto;
       padding-bottom: 4px;
-      scrollbar-width: thin;
     }
 
     .story-item {
@@ -279,28 +278,68 @@
       font-size: 18px;
     }
 
-    /* شريط الأقسام */
+    /* الأقسام بشكل بطاقات صور واضحة */
     .categories-bar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 2px 2px 12px;
+      margin-bottom: 6px;
     }
 
-    .cat-btn {
+    .cat-card {
+      flex: 0 0 auto;
+      width: 102px;
       background: #fff;
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 6px 14px;
-      font-size: 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s ease;
     }
 
-    .cat-btn.active {
+    .cat-card.active {
       background: var(--navy);
       color: #fff;
       border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+
+    .cat-pic {
+      width: 78px;
+      height: 54px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-card.active .cat-pic {
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .cat-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cat-title {
+      font-size: 12px;
       font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* شبكة المنتجات */
@@ -496,8 +535,8 @@
     }
 
     .preview-img {
-      width: 72px;
-      height: 72px;
+      width: 78px;
+      height: 60px;
       object-fit: cover;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -529,7 +568,7 @@
   </header>
 
   <div class="container">
-    <!-- شريط الحالة للمنتجات الجديدة والإعلانات -->
+    <!-- شريط الحالة -->
     <section id="storiesSection" class="stories-section">
       <div class="stories-header">
         <span class="stories-label">حالات المنتجات والإعلانات</span>
@@ -548,10 +587,11 @@
     </section>
 
     <div class="section-heading">
-      <h2 id="storeHeading">متجر الإكسسوارات</h2>
+      <h2 id="storeHeading">الأقسام والمنتجات</h2>
     </div>
 
-    <div id="categoriesBar" class="categories-bar"></div>
+    <!-- الأقسام بصور توضيحية -->
+    <div id="categoriesBar" class="categories-bar" aria-label="أقسام المتجر"></div>
     <div id="productsGrid" class="products-grid"></div>
 
     <section id="serviceSection" class="service-box">
@@ -610,7 +650,7 @@
     </div>
   </div>
 
-  <!-- نافذة عرض الحالة بالحجم الكامل -->
+  <!-- نافذة عرض الحالة -->
   <div id="storyViewModal" class="modal-bg">
     <div class="modal-card">
       <div class="story-viewer-top">
@@ -657,14 +697,28 @@
     </div>
   </div>
 
-  <!-- نافذة إضافة قسم -->
+  <!-- نافذة إضافة قسم مع صورة -->
   <div id="catModal" class="modal-bg">
     <div class="modal-card">
       <h3 style="margin-top:0;">إضافة قسم جديد</h3>
       <form id="catForm">
         <div class="field">
           <label for="cName">اسم القسم</label>
-          <input id="cName" type="text" required placeholder="مثال: بطاريات" />
+          <input id="cName" type="text" required placeholder="مثال: بطاريات أو باور بانك" />
+        </div>
+        <div class="field">
+          <label for="cPreset">شكل القسم التوضيحي</label>
+          <select id="cPreset">
+            <option value="box">صورة منتجات عامة</option>
+            <option value="headphones">صورة سماعات</option>
+            <option value="charger">صورة شواحن وكابلات</option>
+            <option value="shield">صورة حماية وكفرات</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cImgFile">أو ارفع صورة خاصة بالقسم من جهازك</label>
+          <input id="cImgFile" type="file" accept="image/*" />
+          <img id="cImgPreview" class="preview-img" alt="معاينة صورة القسم" />
         </div>
         <div class="modal-actions">
           <button type="button" id="closeCatModal" class="btn-cancel">إلغاء</button>
@@ -694,16 +748,70 @@
 
   <script>
     (() => {
-      const KEY_PRODUCTS = 'bk_store_products_orig_v1';
-      const KEY_CATS = 'bk_store_cats_orig_v1';
-      const KEY_LOGO = 'bk_store_logo_orig_v1';
-      const KEY_STORIES = 'bk_store_stories_v1';
+      const KEY_PRODUCTS = 'bk_store_products_v4';
+      const KEY_CATS = 'bk_store_cats_v4';
+      const KEY_LOGO = 'bk_store_logo_v4';
+      const KEY_STORIES = 'bk_store_stories_v4';
 
-      const defaultCats = ['الكل', 'سماعات', 'شواحن', 'حماية وكفرات'];
+      function svgDataUrl(svgMarkup) {
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup.trim());
+      }
+
+      const categoryArt = {
+        all: svgDataUrl(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
+            <rect width="120" height="80" fill="#e0f2fe"/>
+            <rect x="26" y="24" width="68" height="40" rx="8" fill="#0284c7"/>
+            <path d="M44 24c0-9 32-9 32 0" fill="none" stroke="#0f172a" stroke-width="5"/>
+            <circle cx="60" cy="44" r="7" fill="#ffffff"/>
+          </svg>
+        `),
+        headphones: svgDataUrl(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
+            <rect width="120" height="80" fill="#ede9fe"/>
+            <path d="M32 48V38a28 28 0 0 1 56 0v10" fill="none" stroke="#4f46e5" stroke-width="6" stroke-linecap="round"/>
+            <rect x="24" y="42" width="14" height="22" rx="6" fill="#312e81"/>
+            <rect x="82" y="42" width="14" height="22" rx="6" fill="#312e81"/>
+          </svg>
+        `),
+        charger: svgDataUrl(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
+            <rect width="120" height="80" fill="#fef3c7"/>
+            <rect x="40" y="20" width="40" height="28" rx="6" fill="#d97706"/>
+            <rect x="47" y="10" width="6" height="10" rx="2" fill="#78350f"/>
+            <rect x="67" y="10" width="6" height="10" rx="2" fill="#78350f"/>
+            <path d="M60 48v10c0 7-18 7-18 14" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        `),
+        shield: svgDataUrl(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
+            <rect width="120" height="80" fill="#dcfce7"/>
+            <path d="M60 14l24 9v18c0 16-10 27-24 33-14-6-24-17-24-33V23l24-9z" fill="#16a34a"/>
+            <path d="M49 41l8 8 15-16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `),
+        box: svgDataUrl(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
+            <rect width="120" height="80" fill="#f1f5f9"/>
+            <polygon points="60,14 90,28 60,42 30,28" fill="#38bdf8"/>
+            <polygon points="30,28 60,42 60,68 30,54" fill="#0284c7"/>
+            <polygon points="90,28 60,42 60,68 90,54" fill="#0369a1"/>
+          </svg>
+        `)
+      };
+
+      const defaultCats = [
+        { name: 'الكل', preset: 'all', image: '' },
+        { name: 'سماعات', preset: 'headphones', image: '' },
+        { name: 'شواحن', preset: 'charger', image: '' },
+        { name: 'حماية وكفرات', preset: 'shield', image: '' }
+      ];
+
       const defaultProducts = [
         { id: 'p47', name: 'سماعة بلوتوث P47', price: 3500, category: 'سماعات', image: '' },
         { id: 'p9', name: 'سماعة بلوتوث P9 Max', price: 5500, category: 'سماعات', image: '' }
       ];
+
       const defaultStories = [
         {
           id: 'st-1',
@@ -721,8 +829,7 @@
         }
       ];
 
-      let cats = loadJson(KEY_CATS, defaultCats);
-      if (!cats.includes('الكل')) cats = ['الكل', ...cats];
+      let cats = loadCats();
       let products = loadJson(KEY_PRODUCTS, defaultProducts);
       let stories = loadJson(KEY_STORIES, defaultStories);
       let activeCat = 'الكل';
@@ -731,6 +838,7 @@
       let tempProductImg = '';
       let tempLogoImg = '';
       let tempStoryImg = '';
+      let tempCatImg = '';
 
       const brandLogo = document.getElementById('brandLogo');
       const categoriesBar = document.getElementById('categoriesBar');
@@ -766,11 +874,45 @@
       const catModal = document.getElementById('catModal');
       const catForm = document.getElementById('catForm');
       const cName = document.getElementById('cName');
+      const cPreset = document.getElementById('cPreset');
+      const cImgFile = document.getElementById('cImgFile');
+      const cImgPreview = document.getElementById('cImgPreview');
 
       const logoModal = document.getElementById('logoModal');
       const logoForm = document.getElementById('logoForm');
       const logoFile = document.getElementById('logoFile');
       const logoPreview = document.getElementById('logoPreview');
+
+      function getCatImageSrc(catObj) {
+        if (!catObj) return categoryArt.box;
+        if (catObj.image) return catObj.image;
+        if (catObj.preset && categoryArt[catObj.preset]) return categoryArt[catObj.preset];
+        if (catObj.name === 'الكل') return categoryArt.all;
+        if (catObj.name.includes('سماع')) return categoryArt.headphones;
+        if (catObj.name.includes('شاح') || catObj.name.includes('كابل')) return categoryArt.charger;
+        if (catObj.name.includes('حماي') || catObj.name.includes('كفر')) return categoryArt.shield;
+        return categoryArt.box;
+      }
+
+      function loadCats() {
+        try {
+          const raw = localStorage.getItem(KEY_CATS);
+          if (!raw) return [...defaultCats];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed) || !parsed.length) return [...defaultCats];
+          const normalized = parsed.map((item) =>
+            typeof item === 'string'
+              ? { name: item, preset: 'box', image: '' }
+              : { name: item.name, preset: item.preset || 'box', image: item.image || '' }
+          );
+          if (!normalized.some((c) => c.name === 'الكل')) {
+            normalized.unshift({ name: 'الكل', preset: 'all', image: '' });
+          }
+          return normalized;
+        } catch (e) {
+          return [...defaultCats];
+        }
+      }
 
       function loadJson(key, fallback) {
         try {
@@ -821,12 +963,20 @@
 
       function renderCats() {
         categoriesBar.innerHTML = cats.map((c) => {
-          const cls = c === activeCat ? 'cat-btn active' : 'cat-btn';
-          return `<button type="button" class="${cls}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`;
+          const activeClass = c.name === activeCat ? ' active' : '';
+          const picSrc = getCatImageSrc(c);
+          return `
+            <button type="button" class="cat-card${activeClass}" onclick="setCat('${esc(c.name)}')">
+              <span class="cat-pic">
+                <img src="${picSrc}" alt="${esc(c.name)}" />
+              </span>
+              <span class="cat-title">${esc(c.name)}</span>
+            </button>
+          `;
         }).join('');
 
-        const realCats = cats.filter((c) => c !== 'الكل');
-        pCat.innerHTML = realCats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        const realCats = cats.filter((c) => c.name !== 'الكل');
+        pCat.innerHTML = realCats.map((c) => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
       }
 
       function renderProducts() {
@@ -837,9 +987,11 @@
         }
 
         productsGrid.innerHTML = list.map((p) => {
+          const catObj = cats.find((c) => c.name === p.category);
+          const fallbackImg = getCatImageSrc(catObj);
           const imgTag = p.image
             ? `<img src="${p.image}" alt="${esc(p.name)}" />`
-            : `<span style="font-size:28px;">🎧</span>`;
+            : `<img src="${fallbackImg}" alt="${esc(p.name)}" style="opacity:0.88;" />`;
 
           return `
             <div class="product-card">
@@ -991,16 +1143,44 @@
 
       document.getElementById('openCatBtn').addEventListener('click', () => {
         catForm.reset();
+        cImgFile.value = '';
+        tempCatImg = '';
+        cImgPreview.src = '';
+        cImgPreview.classList.remove('show');
         catModal.classList.add('open');
       });
       document.getElementById('closeCatModal').addEventListener('click', () => catModal.classList.remove('open'));
+
+      cImgFile.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          tempCatImg = String(r.result || '');
+          cImgPreview.src = tempCatImg;
+          cImgPreview.classList.add('show');
+        };
+        r.readAsDataURL(f);
+      });
 
       catForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const val = cName.value.trim();
         if (!val) return;
-        if (!cats.includes(val)) {
-          cats.push(val);
+        const existingIndex = cats.findIndex((c) => c.name === val);
+        if (existingIndex === -1) {
+          cats.push({
+            name: val,
+            preset: cPreset.value || 'box',
+            image: tempCatImg
+          });
+          saveJson(KEY_CATS, cats);
+        } else {
+          cats[existingIndex] = {
+            ...cats[existingIndex],
+            preset: cPreset.value || cats[existingIndex].preset,
+            image: tempCatImg || cats[existingIndex].image
+          };
           saveJson(KEY_CATS, cats);
         }
         activeCat = val;
