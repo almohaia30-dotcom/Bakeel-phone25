@@ -33,7 +33,7 @@
       color: var(--text);
     }
 
-    /* الهيدر الداكن الأصلي مع دعم الشعار والأزرار */
+    /* الهيدر الداكن */
     .top-header {
       background: var(--navy);
       color: #fff;
@@ -113,6 +113,113 @@
       max-width: 980px;
       margin: 0 auto;
       padding: 14px 16px;
+    }
+
+    /* شريط الحالة للمنتجات الجديدة والإعلانات */
+    .stories-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .stories-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stories-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .btn-story-add {
+      background: var(--navy);
+      color: #fff;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stories-bar {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .story-item {
+      flex: 0 0 auto;
+      width: 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--text);
+    }
+
+    .story-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #0284c7, #16a34a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      background: #f8fafc;
+    }
+
+    .story-title-mini {
+      width: 100%;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .story-viewer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .story-tag {
+      background: #e0f2fe;
+      color: var(--blue-dark);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .story-viewer-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
     }
 
     /* بانر المتجر والصيانة */
@@ -291,7 +398,7 @@
       margin-top: 22px;
     }
 
-    /* شريط التنقل السفلي الأصلي */
+    /* شريط التنقل السفلي */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -345,6 +452,8 @@
       max-width: 420px;
       border-radius: 14px;
       padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .field {
@@ -420,6 +529,15 @@
   </header>
 
   <div class="container">
+    <!-- شريط الحالة للمنتجات الجديدة والإعلانات -->
+    <section id="storiesSection" class="stories-section">
+      <div class="stories-header">
+        <span class="stories-label">حالات المنتجات والإعلانات</span>
+        <button id="openAddStoryBtn" type="button" class="btn-story-add">+ حالة جديدة</button>
+      </div>
+      <div id="storiesBar" class="stories-bar"></div>
+    </section>
+
     <section id="homeSection" class="hero-banner">
       <h1>إكسسوارات أصلية وصيانة فورية</h1>
       <p>تصفح أحدث السماعات والشواحن ومستلزمات الجوال، أو احجز صيانة جهازك في دقيقة واحدة.</p>
@@ -457,6 +575,56 @@
       <span>تواصل معنا</span>
     </button>
   </nav>
+
+  <!-- نافذة إضافة حالة جديدة -->
+  <div id="storyCreateModal" class="modal-bg">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">إضافة حالة أو إعلان جديد</h3>
+      <form id="storyForm">
+        <div class="field">
+          <label for="storyBadge">تصنيف الحالة</label>
+          <select id="storyBadge" required>
+            <option value="جديد">جديد</option>
+            <option value="عرض خاص">عرض خاص</option>
+            <option value="إعلان">إعلان</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="storyTitle">عنوان المنتج أو الإعلان</label>
+          <input id="storyTitle" type="text" required placeholder="مثال: وصول سماعات P9 Max وشواحن أصلية" />
+        </div>
+        <div class="field">
+          <label for="storyNote">تفاصيل قصيرة (اختياري)</label>
+          <input id="storyNote" type="text" placeholder="مثال: الكمية محدودة - متوفر الآن في المتجر" />
+        </div>
+        <div class="field">
+          <label for="storyImgFile">صورة الحالة / الإعلان</label>
+          <input id="storyImgFile" type="file" accept="image/*" required />
+          <img id="storyImgPreview" class="preview-img" alt="معاينة الحالة" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="closeStoryCreateModal" class="btn-cancel">إلغاء</button>
+          <button type="submit" class="btn-save">نشر الحالة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة عرض الحالة بالحجم الكامل -->
+  <div id="storyViewModal" class="modal-bg">
+    <div class="modal-card">
+      <div class="story-viewer-top">
+        <span id="viewStoryBadge" class="story-tag">جديد</span>
+        <button type="button" id="deleteCurrentStoryBtn" class="btn-del" style="padding:5px 10px; font-size:12px;">حذف الحالة</button>
+      </div>
+      <img id="viewStoryImg" class="story-viewer-img" alt="عرض الحالة" />
+      <h3 id="viewStoryTitle" style="margin:12px 0 6px;"></h3>
+      <p id="viewStoryNote" style="margin:0; color:var(--muted); font-size:14px;"></p>
+      <div class="modal-actions">
+        <button type="button" id="closeStoryViewModal" class="btn-cancel">إغلاق</button>
+      </div>
+    </div>
+  </div>
 
   <!-- نافذة إضافة / تعديل منتج -->
   <div id="productModal" class="modal-bg">
@@ -529,25 +697,61 @@
       const KEY_PRODUCTS = 'bk_store_products_orig_v1';
       const KEY_CATS = 'bk_store_cats_orig_v1';
       const KEY_LOGO = 'bk_store_logo_orig_v1';
+      const KEY_STORIES = 'bk_store_stories_v1';
 
       const defaultCats = ['الكل', 'سماعات', 'شواحن', 'حماية وكفرات'];
       const defaultProducts = [
         { id: 'p47', name: 'سماعة بلوتوث P47', price: 3500, category: 'سماعات', image: '' },
         { id: 'p9', name: 'سماعة بلوتوث P9 Max', price: 5500, category: 'سماعات', image: '' }
       ];
+      const defaultStories = [
+        {
+          id: 'st-1',
+          badge: 'جديد',
+          title: 'سماعات P9 Max',
+          note: 'وصول دفعة جديدة من سماعات P9 Max بصوت نقي وبطارية تدوم طويلاً.',
+          image: './icon-512.png'
+        },
+        {
+          id: 'st-2',
+          badge: 'عرض خاص',
+          title: 'عروض الصيانة والإكسسوارات',
+          note: 'خصومات مميزة على الشواحن والسماعات وخدمات الصيانة داخل بكيل فون.',
+          image: './icon-512.png'
+        }
+      ];
 
       let cats = loadJson(KEY_CATS, defaultCats);
       if (!cats.includes('الكل')) cats = ['الكل', ...cats];
       let products = loadJson(KEY_PRODUCTS, defaultProducts);
+      let stories = loadJson(KEY_STORIES, defaultStories);
       let activeCat = 'الكل';
+      let activeStoryId = null;
       let cartCount = 0;
       let tempProductImg = '';
       let tempLogoImg = '';
+      let tempStoryImg = '';
 
       const brandLogo = document.getElementById('brandLogo');
       const categoriesBar = document.getElementById('categoriesBar');
       const productsGrid = document.getElementById('productsGrid');
       const cartCountEl = document.getElementById('cartCount');
+
+      const storiesBar = document.getElementById('storiesBar');
+      const storyCreateModal = document.getElementById('storyCreateModal');
+      const storyForm = document.getElementById('storyForm');
+      const storyBadge = document.getElementById('storyBadge');
+      const storyTitle = document.getElementById('storyTitle');
+      const storyNote = document.getElementById('storyNote');
+      const storyImgFile = document.getElementById('storyImgFile');
+      const storyImgPreview = document.getElementById('storyImgPreview');
+
+      const storyViewModal = document.getElementById('storyViewModal');
+      const viewStoryBadge = document.getElementById('viewStoryBadge');
+      const viewStoryImg = document.getElementById('viewStoryImg');
+      const viewStoryTitle = document.getElementById('viewStoryTitle');
+      const viewStoryNote = document.getElementById('viewStoryNote');
+      const deleteCurrentStoryBtn = document.getElementById('deleteCurrentStoryBtn');
 
       const productModal = document.getElementById('productModal');
       const productModalTitle = document.getElementById('productModalTitle');
@@ -595,6 +799,26 @@
           .replace(/"/g, '&quot;');
       }
 
+      function renderStories() {
+        if (!storiesBar) return;
+        if (!stories.length) {
+          storiesBar.innerHTML = '<div style="font-size:13px; color:var(--muted); padding:6px 0;">لا توجد حالات حالياً. أضف حالة جديدة لعرض منتجاتك وإعلاناتك.</div>';
+          return;
+        }
+
+        storiesBar.innerHTML = stories.map((st) => {
+          const imgSrc = st.image || './icon-512.png';
+          return `
+            <button type="button" class="story-item" onclick="openStoryView('${esc(st.id)}')">
+              <span class="story-ring">
+                <img src="${imgSrc}" alt="${esc(st.title)}" />
+              </span>
+              <span class="story-title-mini">${esc(st.title)}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
       function renderCats() {
         categoriesBar.innerHTML = cats.map((c) => {
           const cls = c === activeCat ? 'cat-btn active' : 'cat-btn';
@@ -632,6 +856,77 @@
           `;
         }).join('');
       }
+
+      document.getElementById('openAddStoryBtn').addEventListener('click', () => {
+        storyForm.reset();
+        storyImgFile.value = '';
+        tempStoryImg = '';
+        storyImgPreview.src = '';
+        storyImgPreview.classList.remove('show');
+        storyCreateModal.classList.add('open');
+      });
+
+      document.getElementById('closeStoryCreateModal').addEventListener('click', () => {
+        storyCreateModal.classList.remove('open');
+      });
+
+      storyImgFile.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          tempStoryImg = String(r.result || '');
+          storyImgPreview.src = tempStoryImg;
+          storyImgPreview.classList.add('show');
+        };
+        r.readAsDataURL(f);
+      });
+
+      storyForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const titleVal = storyTitle.value.trim();
+        if (!titleVal || !tempStoryImg) return;
+
+        stories.unshift({
+          id: 'st-' + Date.now(),
+          badge: storyBadge.value,
+          title: titleVal,
+          note: storyNote.value.trim(),
+          image: tempStoryImg
+        });
+
+        if (saveJson(KEY_STORIES, stories)) {
+          renderStories();
+          storyCreateModal.classList.remove('open');
+        }
+      });
+
+      window.openStoryView = (id) => {
+        const found = stories.find((s) => s.id === id);
+        if (!found) return;
+        activeStoryId = found.id;
+        viewStoryBadge.textContent = found.badge || 'جديد';
+        viewStoryImg.src = found.image || './icon-512.png';
+        viewStoryTitle.textContent = found.title;
+        viewStoryNote.textContent = found.note || '';
+        storyViewModal.classList.add('open');
+      };
+
+      document.getElementById('closeStoryViewModal').addEventListener('click', () => {
+        storyViewModal.classList.remove('open');
+        activeStoryId = null;
+      });
+
+      deleteCurrentStoryBtn.addEventListener('click', () => {
+        if (!activeStoryId) return;
+        if (!confirm('هل تريد حذف هذه الحالة؟')) return;
+        stories = stories.filter((s) => s.id !== activeStoryId);
+        if (saveJson(KEY_STORIES, stories)) {
+          renderStories();
+          storyViewModal.classList.remove('open');
+          activeStoryId = null;
+        }
+      });
 
       function openProdModal(mode, prod = null) {
         productForm.reset();
@@ -773,6 +1068,12 @@
       window.scrollToService = () => document.getElementById('serviceSection').scrollIntoView({ behavior: 'smooth' });
       window.scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
+      [storyCreateModal, storyViewModal, productModal, catModal, logoModal].forEach((m) => {
+        m.addEventListener('click', (e) => {
+          if (e.target === m) m.classList.remove('open');
+        });
+      });
+
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
       }
@@ -780,6 +1081,7 @@
       const savedLogo = localStorage.getItem(KEY_LOGO);
       if (savedLogo) brandLogo.src = savedLogo;
 
+      renderStories();
       renderCats();
       renderProducts();
     })();
